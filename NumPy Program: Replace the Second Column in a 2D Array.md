@@ -12,8 +12,46 @@ To write a **NumPy** program that deletes the second column from a given 2D arra
 
 ## 🧾 Program
 
-Add code here
+```python
+import numpy as np
+
+rows = int(input("Enter number of rows: "))
+cols = int(input("Enter number of columns: "))
+print(f"Enter {rows} rows of {cols} space-separated integers:")
+data = [list(map(int, input().split())) for _ in range(rows)]
+arr = np.array(data)
+
+new_col = np.array(list(map(int, input(f"Enter {rows} values for the new second column: ").split())))
+
+arr_deleted = np.delete(arr, 1, axis=1)
+updated_arr = np.insert(arr_deleted, 1, new_col, axis=1)
+
+print("Original array:")
+print(arr)
+print("Updated array:")
+print(updated_arr)
+```
 
 ## Output
 
+```text
+Enter number of rows: 3
+Enter number of columns: 3
+Enter 3 rows of 3 space-separated integers:
+1 2 3
+4 5 6
+7 8 9
+Enter 3 values for the new second column: 10 20 30
+Original array:
+[[1 2 3]
+ [4 5 6]
+ [7 8 9]]
+Updated array:
+[[ 1 10  3]
+ [ 4 20  6]
+ [ 7 30  9]]
+```
+
 ## Result
+
+Thus, the NumPy program to delete and replace the second column of a 2D array using `np.delete()` and `np.insert()` was executed successfully and the output was verified.
